@@ -59,14 +59,14 @@ a {
 /* 메인 소개 */
 .hero {
   padding: 65px 24px;
-  background-color: #f6f3ee;
+  background-color: #89CFF0;
 }
 
 .eyebrow,
 .section-label {
   font-size: 11px;
   letter-spacing: 2px;
-  color: #777777;
+  color: #89CFF0;
 }
 
 .hero h1 {
