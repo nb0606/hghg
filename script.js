@@ -1,5 +1,7 @@
-import { initializeApp } from "https://gstatic.com";
-import { getFirestore, collection, getDocs, query, orderBy } from "https://gstatic.com";
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
 
 const firebaseConfig = {
   apiKey: "AIzaSyBwDd45cpQXaMyYOrdPhs4Di4EIO_FVplY",
