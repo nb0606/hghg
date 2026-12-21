@@ -23,7 +23,7 @@ a {
   justify-content: space-between;
   align-items: center;
   padding: 20px;
-  border-bottom: 1px solid #eeeeee;
+  border-bottom: 1px solid #ffffff;
 }
 
 .logo {
@@ -52,7 +52,7 @@ a {
   background: white;
   padding: 20px;
   gap: 15px;
-  border: 1px solid #eeeeee;
+  border: 1px solid #ffffff;
   z-index: 10;
 }
 
@@ -60,7 +60,7 @@ a {
 .hero {
   position: relative;
   padding: 65px 24px;
-  background-color: #FFFFFF; /* 왼쪽 여백을 흰색으로 설정 */
+  background-color: #ffffff; /* 왼쪽 여백을 흰색으로 설정 */
   overflow: hidden;
 }
 
@@ -77,13 +77,13 @@ a {
   top: 0;
   right: 0;
   height: 100%;             /* .hero 세로 높이에 딱 맞춤 */
-  aspect-ratio: 5 / 3;    /* 가로:세로 = 5 : 3 비율 고정 */
+  aspect-ratio: 4 / 4.5;    /* 가로:세로 = 5 : 3 비율 고정 */
   z-index: 1;
   pointer-events: none;
 
   /* 왼쪽(흰색) -> 오른쪽(투명) 그라데이션 + 기존 images/3.jpg 이미지 */
   background-image: 
-    linear-gradient(to right, #eeeeee 0%, rgba(255, 255, 255, 0) 20%),
+    linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0) 20%),
     url("images/3.jpg");
   background-size: cover;
   background-repeat: no-repeat;
@@ -146,7 +146,7 @@ a {
 /* 게시글 */
 .article-card {
   padding: 20px 5px;
-  border-bottom: 6px solid #eeeeee;
+  border-bottom: 6px solid #ffffff;
 }
 
 .article-category {
