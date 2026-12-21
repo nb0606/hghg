@@ -23,7 +23,7 @@ a {
   justify-content: space-between;
   align-items: center;
   padding: 20px;
-  border-bottom: 1px solid #000000;
+  border-bottom: 1px solid #eeeeee;
 }
 
 .logo {
@@ -116,6 +116,7 @@ a {
 }
 
 .featured-image {
+  background-image: url("images/2.jpg");
   background-color: #e9e5df;
   height: 190px;
   display: flex;
