@@ -116,7 +116,7 @@ a {
 }
 
 .featured-image {
-  background-image: url("images/2.jpg");
+  background-image: url("images=2.jpg");
   height: 190px;
   display: flex;
   justify-content: center;
