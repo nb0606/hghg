@@ -8,7 +8,7 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
   color: #242424;
-  background-color: #CDFDFF;
+  background-color: #CBECFF;
   line-height: 1.6;
 }
 
@@ -59,7 +59,7 @@ a {
 /* 메인 소개 */
 .hero {
   padding: 65px 24px;
-  background-color: #89CFF0;
+  background-color: #000000;
 }
 
 .eyebrow,
