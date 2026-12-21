@@ -60,6 +60,9 @@ a {
 .hero {
   padding: 65px 24px;
   background-image: url("images/1.jpg");
+  background-size: cover;       /* 화면에 꽉 차게 비율 맞춰 확대/축소 */
+background-repeat: no-repeat; /* 사진이 여러 번 반복되는 것 방지 */
+background-position: center;  /* 사진의 정중앙이 보이도록 정렬 */
 }
 
 .eyebrow,
