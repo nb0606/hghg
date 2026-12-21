@@ -1,5 +1,5 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { initializeApp } from "https://gstatic.com";
+import { getFirestore, collection, getDocs, query, orderBy } from "https://gstatic.com";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBwDd45cpQXaMyYOrdPhs4Di4EIO_FVplY",
@@ -43,7 +43,7 @@ async function loadArticles() {
         <p>${data.summary}</p>
       `;
       card.addEventListener("click", () => {
-        alert(`[${data.category}] ${data.title}\n\n${data.content}\n\n출처: ${data.source || "없음"}`);
+        location.href = `article.html?id=${doc.id}`;
       });
       articleList.appendChild(card);
     });

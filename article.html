@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOCA. - 게시글 읽기</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .article-view {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 40px 25px;
+      background: white;
+      border-radius: 12px;
+    }
+    .view-category {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #739cbd;
+      font-weight: bold;
+    }
+    .view-title {
+      font-size: 28px;
+      margin: 10px 0 20px;
+      line-height: 1.4;
+    }
+    .view-meta {
+      font-size: 13px;
+      color: #666666;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eeeeee;
+      margin-bottom: 25px;
+    }
+    .view-content {
+      font-size: 16px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      margin-bottom: 40px;
+    }
+    .back-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background-color: #242424;
+      color: white;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">HOCA.</a>
+    <nav class="navigation" style="display: flex;">
+      <a href="index.html">← 목록으로 돌아가기</a>
+    </nav>
+  </header>
+
+  <main style="padding: 0 20px;">
+    <article class="article-view" id="articleContainer">
+      <p>글을 불러오는 중입니다...</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <h2>HOCA.</h2>
+    <p>지식을 전달하는 온라인 정보 매거진</p>
+    <p>© 2026 HOCA. All rights reserved.</p>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getFirestore, doc, getDoc } from "https://gstatic.com";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBwDd45cpQXaMyYOrdPhs4Di4EIO_FVplY",
+      authDomain: "https://firebaseapp.com",
+      projectId: "hoca-web",
+      storageBucket: "hoca-web.firebasestorage.app",
+      messagingSenderId: "477859629131",
+      appId: "1:477859629131:web:b6f9416e3db50c07e4e5ce"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    async function loadSingleArticle() {
+      const container = document.getElementById("articleContainer");
+      const params = new URLSearchParams(window.location.search);
+      const articleId = params.get("id");
+
+      if (!articleId) {
+        container.innerHTML = "<p>잘못된 접근입니다.</p><a href='index.html' class='back-btn'>홈으로 가기</a>";
+        return;
+      }
+
+      try {
+        const docRef = doc(db, "articles", articleId);
+        const docSnap = await getDoc(docRef);
+
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          document.title = `${data.title} - HOCA.`;
+          container.innerHTML = `
+            <p class="view-category">${data.category}</p>
+            <h1 class="view-title">${data.title}</h1>
+            <div class="view-meta">
+              <strong>출처:</strong> ${data.source || "표기 없음"}
+            </div>
+            <div class="view-content">${data.content}</div>
+            <a href="index.html" class="back-btn">목록으로 돌아가기</a>
+          `;
+        } else {
+          container.innerHTML = "<p>존재하지 않거나 삭제된 게시글입니다.</p><a href='index.html' class='back-btn'>홈으로 가기</a>";
+        }
+      } catch (error) {
+        container.innerHTML = "<p>글을 불러오는 중 오류가 발생했습니다.</p>";
+        console.error(error);
+      }
+    }
+
+    loadSingleArticle();
+  </script>
+</body>
+</html>
