@@ -3,7 +3,7 @@ import { getFirestore, collection, getDocs, query, orderBy } from "https://gstat
 
 const firebaseConfig = {
   apiKey: "AIzaSyBwDd45cpQXaMyYOrdPhs4Di4EIO_FVplY",
-  authDomain: "https://firebaseapp.com",
+  authDomain: "hoca-web.firebaseapp.com",
   projectId: "hoca-web",
   storageBucket: "hoca-web.firebasestorage.app",
   messagingSenderId: "477859629131",
