@@ -20,9 +20,9 @@
 
     <nav class="navigation" id="navigation">
       <a href="#home">HOME</a>
-      <a href="#categories">CATEGORY</a>
-      <a href="#articles">ARTICLES</a>
-      <a href="#about">ABOUT</a>
+      <a href="#about">소개</a>
+      <a href="#categories">카테고리</a>
+      <a href="#articles">게시글</a>
     </nav>
   </header>
 
@@ -39,13 +39,12 @@
     </section>
 
     <!-- 대표 게시글 -->
-    <section class="featured">
-      <p class="section-label">FEATURED ARTICLE</p>
-      <div class="featured-image">
-        대표 이미지 영역
+    <section class="ABOUT" id="about">
+    
+      <div class="ABOUT-image">
       </div>
-      <h2>대표 게시글 제목이 들어갈 자리</h2>
-      <p>대표 게시글에 대한 간단한 설명이 들어갑니다.</p>
+      <h2>ABOUT</h2>
+      <p>이 웹사이트는 『디지털 헬스케어: 의료의 미래』를 바탕으로 하여, 디지털 헬스케어 정보를 한곳에 모아 반 친구들에게 알기 쉽게 전하고자 만들게 된 웹사이트입니다.</p>
     </section>
 
     <!-- 카테고리 -->
@@ -61,27 +60,16 @@
     </section>
 
     <!-- 최신 게시글 -->
+    
     <section class="articles" id="articles">
-      <h2>최신 게시글</h2>
-
-      <article class="article-card">
-        <p class="article-category">HEALTH</p>
-        <h3>첫 번째 게시글 제목</h3>
-        <p>게시글의 간단한 요약이 표시됩니다.</p>
-      </article>
-
-      <article class="article-card">
-        <p class="article-category">SCIENCE</p>
-        <h3>두 번째 게시글 제목</h3>
-        <p>게시글의 간단한 요약이 표시됩니다.</p>
-      </article>
-
+      <h2>LATEST ARTICLES</h2>
+      <div id="articleList"></div> <!-- 여기에 최신글이 자동으로 들어옵니다 -->
     </section>
 
   </main>
 
   <!-- 하단 -->
-  <footer class="footer" id="about">
+  <footer class="footer">
     <h2>HOCA.</h2>
     <p>지식을 전달하는 온라인 정보 매거진</p>
     <p>© 2026 HOCA. All rights reserved.</p>

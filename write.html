@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOCA. - 게시글 업로드</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .write-box { max-width: 600px; margin: 40px auto; padding: 30px; background: white; border-radius: 12px; }
+    .write-box input, .write-box select, .write-box textarea {
+      width: 100%; padding: 12px; margin: 8px 0 18px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit;
+    }
+    .write-box button {
+      width: 100%; padding: 15px; background: #242424; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="write-box">
+    <h2>새 게시글 작성하기</h2>
+    <label>카테고리</label>
+    <select id="category">
+      <option value="HEALTH">보건 (HEALTH)</option>
+      <option value="SCIENCE">과학 (SCIENCE)</option>
+      <option value="SOCIAL">사회 (SOCIAL)</option>
+      <option value="CULTURE">문화 (CULTURE)</option>
+    </select>
+
+    <label>제목</label>
+    <input type="text" id="title" placeholder="기사 제목을 입력하세요" required>
+
+    <label>출처</label>
+    <input type="text" id="source" placeholder="예: 보건복지부, 논문명, 기사 링크 등">
+
+    <label>간단한 설명 (요약)</label>
+    <input type="text" id="summary" placeholder="메인 화면에 보일 한 줄 요약" required>
+
+    <label>본문 내용</label>
+    <textarea id="content" rows="10" placeholder="전체 글 내용을 입력하세요" required></textarea>
+
+    <button id="uploadBtn">업로드 하기</button>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+     apiKey: "AIzaSyBwDd45cpQXaMyYOrdPhs4Di4EIO_FVplY",
+     authDomain: "https://firebaseapp.com",
+     projectId: "hoca-web",
+     storageBucket: "hoca-web.firebasestorage.app",
+     messagingSenderId: "477859629131",
+     appId: "1:477859629131:web:b6f9416e3db50c07e4e5ce"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    document.getElementById("uploadBtn").addEventListener("click", async () => {
+      const category = document.getElementById("category").value;
+      const title = document.getElementById("title").value.trim();
+      const source = document.getElementById("source").value.trim();
+      const summary = document.getElementById("summary").value.trim();
+      const content = document.getElementById("content").value.trim();
+
+      if (!title || !summary || !content) {
+        alert("제목, 간단한 설명, 본문은 필수입니다!");
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "articles"), {
+          category, title, source, summary, content,
+          createdAt: serverTimestamp()
+        });
+        alert("업로드 완료! 메인 페이지로 이동합니다.");
+        location.href = "index.html";
+      } catch (e) {
+        alert("오류 발생: " + e.message);
+      }
+    });
+  </script>
+</body>
+</html>

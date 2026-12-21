@@ -109,19 +109,20 @@ a {
 }
 
 /* 대표 게시글 */
-.featured,
+.ABOUT,
 .categories,
 .articles {
   padding: 35px 20px;
 }
 
-.featured-image {
-  background-image: url("images=2.jpg");
-  height: 190px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #777777;
+.ABOUT-image {
+   width: 100%;                 /* 부모 너비에 맞춰 가로 꽉 채움 */
+  height: 300px;               /* 세로 높이 키우기 (원하는 대로 조절) */
+  background-image: url("images/2.jpg");
+  background-size: cover;
+  background-position: center; /* 사진 속 피사체를 박스 정중앙에 맞춤 */
+  background-repeat: no-repeat;
+  border-radius: 8px;
 }
 
 .featured h2 {
@@ -139,11 +140,12 @@ a {
   padding: 16px;
   background-color: #f5f5f5;
   text-align: center;
+  border-radius: 8px;
 }
 
 /* 게시글 */
 .article-card {
-  padding: 20px 0;
+  padding: 20px 5px;
   border-bottom: 6px solid #eeeeee;
 }
 
@@ -190,14 +192,10 @@ a {
     font-size: 56px;
   }
 
-  .featured,
+  .ABOUT,
   .categories,
   .articles {
     padding: 55px 10%;
-  }
-
-  .featured-image {
-    height: 350px;
   }
 
   .category-list {
