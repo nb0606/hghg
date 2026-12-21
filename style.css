@@ -117,12 +117,6 @@ a {
 
 .featured-image {
   background-image: url("images/2.jpg");
-  background-color: #e9e5df;
-  height: 190px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #777777;
 }
 
 .featured h2 {
