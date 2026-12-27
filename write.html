@@ -5,81 +5,382 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HOCA. - 게시글 업로드</title>
   <link rel="stylesheet" href="style.css">
+
   <style>
-    .write-box { max-width: 600px; margin: 40px auto; padding: 30px; background: white; border-radius: 12px; }
-    .write-box input, .write-box select, .write-box textarea {
-      width: 100%; padding: 12px; margin: 8px 0 18px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit;
+    .write-box {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
     }
-    .write-box button {
-      width: 100%; padding: 15px; background: #242424; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;
+
+    .write-box input,
+    .write-box select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 18px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    /* 편집 도구 */
+    .editor-toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px;
+      margin-top: 8px;
+      background: #f3f6f8;
+      border: 1px solid #ddd;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .editor-toolbar button,
+    .editor-toolbar select {
+      width: auto;
+      margin: 0;
+      padding: 8px 12px;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .editor-toolbar button {
+      min-width: 38px;
+      font-size: 15px;
+    }
+
+    .editor-toolbar button:hover {
+      background: #e2edf5;
+    }
+
+    /* 실제 글을 작성하는 공간 */
+    .editor {
+      min-height: 300px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 0 0 8px 8px;
+      font-size: 16px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+      outline-color: #739cbd;
+    }
+
+    .editor:empty::before {
+      content: attr(data-placeholder);
+      color: #999;
+      pointer-events: none;
+    }
+
+    .editor:focus {
+      border-color: #739cbd;
+    }
+
+    .write-box .upload-button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 20px;
+      background: #242424;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .write-box .upload-button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .editor-guide {
+      color: #777;
+      font-size: 12px;
+      margin-top: 7px;
     }
   </style>
 </head>
+
 <body>
-  <div class="write-box">
-    <h2>새 게시글 작성하기</h2>
-    <label>카테고리</label>
-    <select id="category">
-      <option value="HEALTH">보건 (HEALTH)</option>
-      <option value="SCIENCE">과학 (SCIENCE)</option>
-      <option value="SOCIAL">사회 (SOCIAL)</option>
-      <option value="CULTURE">문화 (CULTURE)</option>
-    </select>
 
-    <label>제목</label>
-    <input type="text" id="title" placeholder="기사 제목을 입력하세요" required>
+  <header class="header">
+    <a href="index.html" class="logo">HOCA.</a>
+    <nav class="navigation" style="display:flex;">
+      <a href="index.html">매거진으로 돌아가기</a>
+    </nav>
+  </header>
 
-    <label>출처</label>
-    <input type="text" id="source" placeholder="예: 보건복지부, 논문명, 기사 링크 등">
+  <main>
+    <div class="write-box">
+      <h2>새 게시글 작성하기</h2>
 
-    <label>간단한 설명 (요약)</label>
-    <input type="text" id="summary" placeholder="메인 화면에 보일 한 줄 요약" required>
+      <label for="category">카테고리</label>
+      <select id="category">
+        <option value="HEALTH">보건 (HEALTH)</option>
+        <option value="SCIENCE">과학 (SCIENCE)</option>
+        <option value="SOCIAL">사회 (SOCIAL)</option>
+        <option value="CULTURE">문화 (CULTURE)</option>
+      </select>
 
-    <label>본문 내용</label>
-    <textarea id="content" rows="10" placeholder="전체 글 내용을 입력하세요" required></textarea>
+      <label for="title">제목</label>
+      <input
+        type="text"
+        id="title"
+        placeholder="기사 제목을 입력하세요"
+        required
+      >
 
-    <button id="uploadBtn">업로드 하기</button>
-  </div>
+      <label for="source">출처</label>
+      <input
+        type="text"
+        id="source"
+        placeholder="예: 보건복지부, 논문명, 기사 링크 등"
+      >
+
+      <label for="summary">간단한 설명 (요약)</label>
+      <input
+        type="text"
+        id="summary"
+        placeholder="메인 화면에 보일 한 줄 요약"
+        required
+      >
+
+      <label>본문 내용</label>
+
+      <!-- 글자 편집 도구 -->
+      <div class="editor-toolbar">
+
+        <button type="button" data-command="bold" title="굵게">
+          <b>B</b>
+        </button>
+
+        <select id="fontSize" aria-label="글자 크기">
+          <option value="">글자 크기</option>
+          <option value="2">작게</option>
+          <option value="3">보통</option>
+          <option value="4">조금 크게</option>
+          <option value="5">크게</option>
+          <option value="6">매우 크게</option>
+        </select>
+
+        <button type="button" data-command="italic" title="기울임">
+          <i>I</i>
+        </button>
+
+        <button type="button" data-command="underline" title="밑줄">
+          <u>U</u>
+        </button>
+
+      </div>
+
+      <!-- 실제 본문 입력 영역 -->
+      <div
+        id="editor"
+        class="editor"
+        contenteditable="true"
+        data-placeholder="전체 글 내용을 입력하세요."
+      ></div>
+
+      <p class="editor-guide">
+        글자를 드래그해서 선택한 뒤 굵기나 크기를 변경할 수 있습니다.
+      </p>
+
+      <button id="uploadBtn" class="upload-button">
+        업로드 하기
+      </button>
+    </div>
+  </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
-     apiKey: "AIzaSyBwDd45cpQXaMyYOrdPhs4Di4EIO_FVplY",
-     authDomain: "hoca-web.firebaseapp.com",
-     projectId: "hoca-web",
-     storageBucket: "hoca-web.firebasestorage.app",
-     messagingSenderId: "477859629131",
-     appId: "1:477859629131:web:b6f9416e3db50c07e4e5ce"
+      apiKey: "AIzaSyBwDd45cpQXaMyYOrdPhs4Di4EIO_FVplY",
+      authDomain: "hoca-web.firebaseapp.com",
+      projectId: "hoca-web",
+      storageBucket: "hoca-web.firebasestorage.app",
+      messagingSenderId: "477859629131",
+      appId: "1:477859629131:web:b6f9416e3db50c07e4e5ce"
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
+    const editor = document.getElementById("editor");
+
+    // 편집 도구의 버튼 기능
+    document.querySelectorAll("[data-command]").forEach(button => {
+      button.addEventListener("mousedown", event => {
+        // 글자 선택 상태 유지
+        event.preventDefault();
+
+        const command = button.dataset.command;
+
+        editor.focus();
+        document.execCommand(command, false, null);
+      });
+    });
+
+    // 글자 크기 변경
+    document.getElementById("fontSize").addEventListener("mousedown", () => {
+      // 선택한 글자 영역을 유지하기 위한 처리
+      editor.focus();
+    });
+
+    document.getElementById("fontSize").addEventListener("change", event => {
+      const size = event.target.value;
+
+      if (!size) return;
+
+      editor.focus();
+      document.execCommand("fontSize", false, size);
+
+      event.target.value = "";
+    });
+
+    // 허용된 글자 서식만 저장
+    function cleanEditorHTML(html) {
+      const parser = new DOMParser();
+      const parsed = parser.parseFromString(html, "text/html");
+
+      const allowedTags = [
+        "P", "DIV", "BR",
+        "B", "STRONG",
+        "I", "EM", "U",
+        "UL", "OL", "LI",
+        "SPAN", "FONT"
+      ];
+
+      const sizeMap = {
+        "1": "12px",
+        "2": "14px",
+        "3": "16px",
+        "4": "18px",
+        "5": "24px",
+        "6": "32px",
+        "7": "40px"
+      };
+
+      function cleanNode(node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          return document.createTextNode(node.textContent);
+        }
+
+        if (node.nodeType !== Node.ELEMENT_NODE) {
+          return document.createDocumentFragment();
+        }
+
+        const tag = node.tagName;
+
+        // 실행 가능한 코드나 외부 콘텐츠는 제거
+        if ([
+          "SCRIPT", "STYLE", "IFRAME",
+          "OBJECT", "EMBED", "SVG"
+        ].includes(tag)) {
+          return document.createDocumentFragment();
+        }
+
+        // 허용하지 않은 태그는 내용만 보존
+        if (!allowedTags.includes(tag)) {
+          const fragment = document.createDocumentFragment();
+
+          [...node.childNodes].forEach(child => {
+            fragment.appendChild(cleanNode(child));
+          });
+
+          return fragment;
+        }
+
+        // FONT 태그는 SPAN으로 변환
+        const outputTag = tag === "FONT" ? "SPAN" : tag;
+        const output = document.createElement(outputTag);
+
+        if (tag === "FONT") {
+          const size = node.getAttribute("size");
+          if (sizeMap[size]) {
+            output.style.fontSize = sizeMap[size];
+          }
+        }
+
+        if (tag === "SPAN") {
+          const fontSize = node.style.fontSize;
+
+          if (/^(12|14|16|18|24|32|40)px$/.test(fontSize)) {
+            output.style.fontSize = fontSize;
+          }
+        }
+
+        [...node.childNodes].forEach(child => {
+          output.appendChild(cleanNode(child));
+        });
+
+        return output;
+      }
+
+      const result = document.createElement("div");
+
+      [...parsed.body.childNodes].forEach(node => {
+        result.appendChild(cleanNode(node));
+      });
+
+      return result.innerHTML;
+    }
+
+    // 게시글 업로드
     document.getElementById("uploadBtn").addEventListener("click", async () => {
+      const button = document.getElementById("uploadBtn");
+
       const category = document.getElementById("category").value;
       const title = document.getElementById("title").value.trim();
       const source = document.getElementById("source").value.trim();
       const summary = document.getElementById("summary").value.trim();
-      const content = document.getElementById("content").value.trim();
 
-      if (!title || !summary || !content) {
-        alert("제목, 간단한 설명, 본문은 필수입니다!");
+      const content = cleanEditorHTML(editor.innerHTML);
+      const plainContent = editor.innerText.trim();
+
+      if (!title || !summary || !plainContent) {
+        alert("제목, 요약, 본문은 필수입니다!");
         return;
       }
 
+      button.disabled = true;
+      button.textContent = "업로드 중...";
+
       try {
         await addDoc(collection(db, "articles"), {
-          category, title, source, summary, content,
+          category,
+          title,
+          source,
+          summary,
+          content,
+          contentFormat: "html",
           createdAt: serverTimestamp()
         });
+
         alert("업로드 완료! 메인 페이지로 이동합니다.");
         location.href = "index.html";
-      } catch (e) {
-        alert("오류 발생: " + e.message);
+
+      } catch (error) {
+        console.error(error);
+        alert("업로드 오류: " + error.message);
+
+        button.disabled = false;
+        button.textContent = "업로드 하기";
       }
     });
   </script>
+
 </body>
 </html>
